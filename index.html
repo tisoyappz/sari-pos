@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="H-Z5Bkamq1K0flLACUyPWtWPbRcnXopljsWV1n5ct3I" />
+  <title>Sari POS — Offline Point of Sale &amp; Inventory App by Tisoy Apps</title>
+  <meta name="description" content="Sari POS is an offline-first Android Point of Sale (POS), inventory, customer credit (utang), and retail business management app built by Tisoy Apps for sari-sari stores and small shops." />
+  <style>
+    :root {
+      --primary: #1976D2;
+      --primary-dark: #0D47A1;
+      --accent: #FEB303;
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --text: #1A1C1E;
+      --muted: #5C6470;
+      --border: #E2E7EE;
+      --soft-blue: #EBF4FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFFFF;
+      padding: 20px 16px 48px;
+    }
+    .nav {
+      max-width: 920px;
+      margin: 0 auto 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14.5px;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .hero {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(254, 179, 3, 0.18);
+      color: #FFE082;
+      border: 1px solid rgba(254, 179, 3, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      max-width: 680px;
+      font-size: 16.5px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #1A1C1E;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    main {
+      max-width: 920px;
+      margin: -22px auto 48px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(13, 71, 161, 0.05);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      color: var(--primary-dark);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 15px;
+      color: #2C313A;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .feature {
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .highlight {
+      background: var(--soft-blue);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    code {
+      background: #EEF2F7;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13.5px;
+    }
+    a { color: var(--primary); }
+    footer {
+      max-width: 920px;
+      margin: 0 auto 36px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="brand-badge">+</span>
+        <span>Sari POS</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#purpose">About</a>
+        <a href="#features">Features</a>
+        <a href="#google-drive">Google Drive Backup</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="pill">Android Business Utility &bull; By Tisoy Apps</div>
+      <h1>Simple, Offline-First Point of Sale for Sari-Sari Stores &amp; Small Shops</h1>
+      <p>
+        Sari POS is a dedicated retail Point of Sale (POS), inventory, and customer credit (<em>utang</em>) management application for Android. Designed for neighborhood stores and small businesses, it works offline on your device and optionally backs up your own store records to your personal Google Drive.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-secondary" href="#google-drive">Google Drive API Usage</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="purpose" class="card">
+      <h2>Application Purpose</h2>
+      <p>
+        <strong>Sari POS</strong> (package ID: <code>com.tisoyapps.saripos</code>) is strictly a local retail business management and bookkeeping tool developed by <strong>Tisoy Apps</strong>. Store owners and cashiers use Sari POS to record daily store orders, track product stock levels, scan product barcodes, issue printed or digital receipts, monitor customer credit balances, and review sales summaries.
+      </p>
+      <p>
+        Sari POS is an offline-first utility and does not generate AI media or images, does not operate any third-party social platform, and does not sell or monetize user data.
+      </p>
+    </section>
+
+    <section id="features" class="card">
+      <h2>Core Store Management Features</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Fast POS &amp; Barcode Scanning</h3>
+          <p>Ring up customer orders in seconds using on-device barcode scanning, product cards, split payments (Cash, GCash, Maya, Bank Transfer, Credit), and instant change calculation.</p>
+        </div>
+        <div class="feature">
+          <h3>Inventory &amp; Low-Stock Alerts</h3>
+          <p>Organize items by category and selling unit, restock quickly, and receive customizable low-stock warnings before fast-moving items run out.</p>
+        </div>
+        <div class="feature">
+          <h3>Customer Credit (Utang) Ledger</h3>
+          <p>Track customer credit balances, record partial or full repayments, view itemized credit histories, and keep store receivables organized.</p>
+        </div>
+        <div class="feature">
+          <h3>Online Services &amp; Reports</h3>
+          <p>Record Cash-In, Cash-Out, and Mobile Load transactions with custom fee schedules, view daily/date-range sales reports, export PDF summaries, and print to Bluetooth/USB thermal printers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="google-drive" class="card">
+      <h2>How Sari POS Uses Google Drive API</h2>
+      <p>
+        For store owners who enable optional cloud backup and device recovery (Sari POS Pro), Sari POS integrates with the <strong>Google Drive API</strong> using only the narrow, app-specific scope:
+      </p>
+      <div class="highlight">
+        <strong>Requested Scope:</strong> <code>https://www.googleapis.com/auth/drive.file</code><br />
+        This scope grants Sari POS access <strong>only</strong> to backup files created or opened directly by Sari POS inside your own Google Drive (e.g., your <code>SariPOS Backups</code> folder). Sari POS cannot view, read, modify, or delete any other files or folders in your Google Drive.
+      </div>
+      <ul>
+        <li><strong>Backup &amp; Phone Recovery:</strong> Saves encrypted-in-transit JSON backups of your store inventory, transactions, and credit ledger to your own Google Drive so you can recover your business records if your phone is lost or replaced.</li>
+        <li><strong>Owner Multi-Device Restore:</strong> Allows a store owner signed into their own Google account to restore their latest store backup onto a second phone to review sales and customer credits.</li>
+        <li><strong>No External Developer Servers:</strong> Backups transfer directly from your Android device to your personal Google Drive. Tisoy Apps does not operate any backend server and never accesses or stores your Google Drive files.</li>
+        <li><strong>Strict Limited Use &amp; Compliance:</strong> Sari POS's use and transfer to any other app of information received from Google APIs adheres strictly to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Google Drive data is never used for advertising, profiling, or AI/ML model training.</li>
+      </ul>
+    </section>
+
+    <section id="privacy" class="card">
+      <h2>Privacy &amp; Data Control</h2>
+      <p>
+        All business records remain stored locally on your device unless you explicitly choose to export a backup or connect your personal Google Drive account. You can disconnect Google Drive or revoke permissions at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> page.
+      </p>
+      <p>
+        For full details on data handling, device permissions, Google AdMob (Free version only), Google Play Billing, and Google Drive API compliance, please review our complete <a href="privacy.html"><strong>Sari POS Privacy Policy</strong></a>.
+      </p>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Developer &amp; Support Contact</h2>
+      <p>
+        <strong>Developer:</strong> Tisoy Apps<br />
+        <strong>Support Email:</strong> <a href="mailto:tisoyapps@gmail.com">tisoyapps@gmail.com</a><br />
+        <strong>Privacy Policy:</strong> <a href="https://tisoyappz.github.io/sari-pos/privacy.html">https://tisoyappz.github.io/sari-pos/privacy.html</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Tisoy Apps. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy Policy</a> &bull; <a href="mailto:tisoyapps@gmail.com">tisoyapps@gmail.com</a></span>
+  </footer>
+</body>
+</html>
